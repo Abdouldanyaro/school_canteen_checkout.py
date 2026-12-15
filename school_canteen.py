@@ -1,7 +1,7 @@
 import sys
-from PyQt6.QtCCore import Qt
+from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QFont
-from PyQt6.QtWidgets import(QApplication, QComboBox, QFrame, QGridLayout, QLabel, QLineEdit, QMessageBox, QPushButton, QWidget,)
+from PyQt6.QtWidgets import(QApplication, QComboBox, QFrame, QGridLayout, QLabel, QLineEdit, QMessageBox, QPushButton, QVBoxLayout, QWidget, QTextEdit)
 # Dictionary of products and their prices (naira)
 PRODUCTS = {
     "Meat Pie": 800,
@@ -72,6 +72,7 @@ class CanteenApp(QWidget):
         outer = QVBoxLayout(self)
         outer.setContentsMargins(20, 18, 20, 20)
         outer.setSpacing(10)
+
         banner = QLabel("🍽️ School Canteen Checkout")
         banner.setObjectName("banner")
         banner.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -148,7 +149,7 @@ class CanteenApp(QWidget):
         self.new_btn.clicked.connect(self.new_order)
         layout.addWidget(self.new_btn, 10, 0, 1, 2)
 
-  # ---------- Helpers ----------
+    # ---------- Helpers ----------
     def set_status(self, message, kind="info"):
         colors = {
             "info":    ("#ede9fe", "#5b21b6"),
@@ -200,7 +201,7 @@ class CanteenApp(QWidget):
         lines.append(f"Subtotal: {naira(self.calculate_subtotal())}")
         self.summary.setPlainText("\n".join(lines))
 
- # ---------- Actions ----------
+    # ---------- Actions ----------
     def add_to_order(self):
         if self.order_closed:
             self.show_error("This order is complete. Click 'New Order' to continue.")
@@ -287,7 +288,7 @@ class CanteenApp(QWidget):
             "success",
         )
 
-   def new_order(self):
+    def new_order(self):
         self.order.clear()
         self.order_closed = False
         self.qty_input.setText("1")
@@ -303,5 +304,3 @@ if __name__ == "__main__":
     window = CanteenApp()
     window.show()
     sys.exit(app.exec())
-
-
