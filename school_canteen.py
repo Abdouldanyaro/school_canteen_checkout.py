@@ -287,5 +287,21 @@ class CanteenApp(QWidget):
             "success",
         )
 
+   def new_order(self):
+        self.order.clear()
+        self.order_closed = False
+        self.qty_input.setText("1")
+        self.paid_input.clear()
+        self.product_box.setCurrentIndex(0)
+        self.refresh_summary()
+        self.set_status("New order started. Select a product to begin.", "info")
+
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    app.setStyle("Fusion")
+    window = CanteenApp()
+    window.show()
+    sys.exit(app.exec())
 
 
